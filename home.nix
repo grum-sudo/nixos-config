@@ -2,7 +2,7 @@
   imports = [
     ./modules/shell.nix
     ./modules/git.nix
-    ./modules/hypr/hypr/default.nix 
+    ./modules/hypr/default.nix 
   ];
 
   home.username = "grum";
