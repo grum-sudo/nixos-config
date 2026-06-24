@@ -61,8 +61,6 @@ hardware.enableRedistributableFirmware = true;
     btop
     quickshell
     wofi
-    hyprshot
-    hyprpaper
     wl-clipboard
     gcc
     zed-editor
