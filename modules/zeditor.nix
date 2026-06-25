@@ -1,12 +1,17 @@
-programs.zed-editor = {
-  enable = true;
-  extensions = [ "nix" "toml" "rust" ];
+{ pkgs, ... }:
 
-    vim_mode = true;
-    theme = {
-      mode = "system";
-      dark = "One Dark";
-      light = "One Light";
+{
+  programs.zed-editor = {
+    enable = true;
+    extensions = [ "nix" "toml" "rust" ];
+    
+    userSettings = {
+      vim_mode = true;
+      theme = {
+        mode = "system";
+        dark = "Nord";
+        light = "Nord";
+      };
     };
   };
-};
+}
