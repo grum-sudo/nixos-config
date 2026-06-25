@@ -10,7 +10,7 @@
     };
     shellAliases = {
       nrs = "sudo nixos-rebuild switch --flake /home/grum/nixos-config/#peak-nixos";
-      nc = "sudoedit ~/nixos-config/configuration.nix";
+      nc = "nvim ~/nixos-config/";
     };
   };
 

@@ -58,37 +58,20 @@ hardware.enableRedistributableFirmware = true;
     git
     pavucontrol
     fastfetch
-    btop
     quickshell
     wofi
     wl-clipboard
     gcc
-    zed-editor
+    gdb
+    clang-tools
   ];
 
   hardware.graphics = {
   enable = true;
   enable32Bit = true;
-  extraPackages = with pkgs; [
-    intel-media-driver
-    intel-vaapi-driver
-    libvdpau-va-gl
-    vulkan-loader   
-  ];
 };
 
 programs.nix-ld.enable = true;
-programs.nix-ld.libraries = with pkgs; [
-  stdenv.cc.cc
-  libsecret
-  glib
-  xorg.libX11
-  xorg.libXcursor
-  xorg.libXrandr
-  xorg.libXi
-  libxkbcommon
-  wayland
-];
 
 nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
