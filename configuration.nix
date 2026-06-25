@@ -9,20 +9,11 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "peak-nixos"; # Define your hostname.
+  networking.hostName = "peak-nixos";
 
   networking.networkmanager.enable = true;
 
   time.timeZone = "Europe/Istanbul";
-
-
-  # Select internationalisation properties.
-  # i18n.defaultLocale = "en_US.UTF-8";
-  # console = {
-  #   font = "Lat2-Terminus16";
-  #   keyMap = "us";
-  #   useXkbConfig = true; # use xkb.options in tty.
-  # };
 
    services.printing.enable = true;
 
@@ -52,7 +43,7 @@ hardware.enableRedistributableFirmware = true;
   programs.hyprland.enable = true;
 
    environment.systemPackages = with pkgs; [
-    neovim
+    vim
     wget
     kitty
     git
@@ -72,18 +63,7 @@ hardware.enableRedistributableFirmware = true;
 };
 
 programs.nix-ld.enable = true;
-programs.nix-ld.libraries = with pkgs; [
-  stdenv.cc.cc
-  libGL
-  libxkbcommon
-  wayland
-  xorg.libX11
-  xorg.libxcb
-  xorg.libXcursor
-  xorg.libXi
-  xorg.libXrender
-];  
-
+ 
 nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
 fonts.packages = with pkgs; [

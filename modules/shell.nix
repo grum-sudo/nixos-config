@@ -5,12 +5,12 @@
     fastfetch
     '';
     sessionVariables = {
-      EDITOR = "nvim";
-      VISUAL = "nvim";
+      EDITOR = "hx";
+      VISUAL = "hx";
     };
     shellAliases = {
       nrs = "sudo nixos-rebuild switch --flake /home/grum/nixos-config/#peak-nixos";
-      nc = "nvim ~/nixos-config/";
+      nc = "hx ~/nixos-config/";
     };
   };
 
