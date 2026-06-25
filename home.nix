@@ -5,6 +5,7 @@
     ./modules/hypr/default.nix 
     ./modules/kitty.nix
     ./modules/fastfetch/default.nix
+    ./modules/zeditor.nix
   ];
 
   home.username = "grum";

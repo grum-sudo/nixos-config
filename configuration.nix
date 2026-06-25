@@ -72,6 +72,17 @@ hardware.enableRedistributableFirmware = true;
 };
 
 programs.nix-ld.enable = true;
+programs.nix-ld.libraries = with pkgs; [
+  stdenv.cc.cc
+  libGL
+  libxkbcommon
+  wayland
+  xorg.libX11
+  xorg.libxcb
+  xorg.libXcursor
+  xorg.libXi
+  xorg.libXrender
+];  
 
 nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
