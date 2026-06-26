@@ -11,6 +11,7 @@
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/b7d21375-bdd8-4a5f-962a-75572d0629c0";
       fsType = "ext4";
+      options = ["noatime"];
     };
 
   fileSystems."/boot" =
@@ -23,4 +24,5 @@
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   virtualisation.virtualbox.guest.enable = false;
+  hardware.enableRedistributableFirmware = true;
 }

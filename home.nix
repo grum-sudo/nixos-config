@@ -1,13 +1,13 @@
 { pkgs, ... }: {
   imports = [
-    ./modules/shell.nix
-    ./modules/git.nix
-    ./modules/hypr/default.nix 
-    ./modules/kitty.nix
-    ./modules/fastfetch/default.nix
-    ./modules/helix.nix
-    ./modules/quickshell/default.nix
-    ./modules/wofi.nix
+    ./modules/home/shell.nix
+    ./modules/home/git.nix
+    ./modules/home/hypr/default.nix 
+    ./modules/home/kitty.nix
+    ./modules/home/fastfetch/default.nix
+    ./modules/home/helix.nix
+    ./modules/home/quickshell/default.nix
+    ./modules/home/wofi.nix
   ];
 
   home.username = "grum";
