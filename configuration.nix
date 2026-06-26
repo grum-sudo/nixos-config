@@ -9,6 +9,11 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  fileSystems."/" = {
+  device = "/dev/disk/by-uuid/b7d21375-bdd8-4a5f-962a-75572d0629c0";
+  options = [ "noatime" ];
+};
+
   networking.hostName = "peak-nixos";
 
   networking.networkmanager.enable = true;
@@ -17,7 +22,7 @@
 
    services.printing.enable = true;
 
-hardware.pulseaudio.enable = false;
+services.pulseaudio.enable = false;
 security.rtkit.enable = true;
 services.pipewire = {
   enable = true;
@@ -55,11 +60,22 @@ hardware.enableRedistributableFirmware = true;
     gcc
     gdb
     clang-tools
+    tuigreet
   ];
 
 programs.nix-ld.enable = true;
  
 nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+services.greetd = {
+  enable = true;
+  settings = {
+    default_session = {
+      command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd /run/current-system/sw/bin/start-hyprland --theme 'border=#88C0D0;text=#D8DEE9;prompt=#88C0D0;time=#88C0D0;action=#D8DEE9;button=#4C566A'";
+      user = "greeter";
+    };
+  };
+};
 
 fonts.packages = with pkgs; [
   nerd-fonts.jetbrains-mono

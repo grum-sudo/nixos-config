@@ -28,7 +28,7 @@ ShellRoot {
     property int memUsage: 0
     property int diskUsage: 0
     property int volumeLevel: 0
-    property int batteryLevel: 0 // Added property
+    property int batteryLevel: 0
     property string activeWindow: "Window"
     property string currentLayout: "Tile"
 
@@ -44,7 +44,6 @@ ShellRoot {
         Component.onCompleted: running = true
     }
 
-    // Battery Process
     Process {
         id: batteryProc
         command: ["cat", "/sys/class/power_supply/BAT0/capacity"]
@@ -109,7 +108,6 @@ ShellRoot {
         Component.onCompleted: running = true
     }
 
-    // Updated Timer to include battery
     Timer { 
         interval: 2000; running: true; repeat: true; 
         onTriggered: { 
@@ -154,7 +152,6 @@ ShellRoot {
 
                     Item { Layout.fillWidth: true }
 
-                    // System stats with Battery added
                     Text { text: "CPU: " + cpuUsage + "%"; color: root.colYellow; font.pixelSize: root.fontSize; font.family: root.fontFamily; Layout.rightMargin: 8 }
                     Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 16; color: root.colMuted; Layout.margins: 8 }
                     
@@ -178,8 +175,16 @@ ShellRoot {
                     
                     Text {
                         id: clockText
-                        text: Qt.formatDateTime(new Date(), "HH:mm"); color: root.colCyan; font.pixelSize: root.fontSize; font.family: root.fontFamily; Layout.rightMargin: 8
-                        Timer { interval: 1000; running: true; repeat: true; onTriggered: clockText.text = Qt.formatDateTime(new Date(), "HH:mm") }
+                        // Updated to 12-hour format with AM/PM
+                        text: Qt.formatDateTime(new Date(), "hh:mm AP")
+                        color: root.colCyan
+                        font.pixelSize: root.fontSize
+                        font.family: root.fontFamily
+                        Layout.rightMargin: 8
+                        Timer { 
+                            interval: 1000; running: true; repeat: true; 
+                            onTriggered: clockText.text = Qt.formatDateTime(new Date(), "hh:mm AP") 
+                        }
                     }
                     Item { width: 8 }
                 }

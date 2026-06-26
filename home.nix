@@ -7,6 +7,7 @@
     ./modules/fastfetch/default.nix
     ./modules/helix.nix
     ./modules/quickshell/default.nix
+    ./modules/wofi.nix
   ];
 
   home.username = "grum";
