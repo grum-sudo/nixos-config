@@ -1,5 +1,5 @@
 { config, pkgs, ... }:
 {
-  networking.hostname = "peak-nixos";
+  networking.hostName = "peak-nixos";
   networking.networkmanager.enable = true;
 }
