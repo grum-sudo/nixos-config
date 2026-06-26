@@ -16,8 +16,11 @@
       };
       keys.normal = {
         "esc" = [ "collapse_selection" "keep_primary_selection" ];
-        "space" = { w = ":w"; q = ":q"; };
+        "space" = { 
+          w = ":w"; 
+          q = ":q";
+        };
+       };
       };
-    };
-  };
+   };
 }

@@ -57,11 +57,6 @@ hardware.enableRedistributableFirmware = true;
     clang-tools
   ];
 
-  hardware.graphics = {
-  enable = true;
-  enable32Bit = true;
-};
-
 programs.nix-ld.enable = true;
  
 nix.settings.experimental-features = [ "nix-command" "flakes" ];
