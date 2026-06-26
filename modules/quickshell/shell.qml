@@ -28,6 +28,7 @@ ShellRoot {
     property int memUsage: 0
     property int diskUsage: 0
     property int volumeLevel: 0
+    property int batteryLevel: 0 // Added property
     property string activeWindow: "Window"
     property string currentLayout: "Tile"
 
@@ -40,6 +41,16 @@ ShellRoot {
         id: kernelProc
         command: ["uname", "-r"]
         stdout: SplitParser { onRead: data => { if (data) kernelVersion = data.trim() } }
+        Component.onCompleted: running = true
+    }
+
+    // Battery Process
+    Process {
+        id: batteryProc
+        command: ["cat", "/sys/class/power_supply/BAT0/capacity"]
+        stdout: SplitParser { 
+            onRead: data => { if (data) batteryLevel = parseInt(data.trim()) } 
+        }
         Component.onCompleted: running = true
     }
 
@@ -98,7 +109,18 @@ ShellRoot {
         Component.onCompleted: running = true
     }
 
-    Timer { interval: 2000; running: true; repeat: true; onTriggered: { cpuProc.running = true; memProc.running = true; diskProc.running = true; volProc.running = true } }
+    // Updated Timer to include battery
+    Timer { 
+        interval: 2000; running: true; repeat: true; 
+        onTriggered: { 
+            cpuProc.running = true; 
+            memProc.running = true; 
+            diskProc.running = true; 
+            volProc.running = true; 
+            batteryProc.running = true; 
+        } 
+    }
+    
     Connections { target: Hyprland; function onRawEvent(e) { windowProc.running = true; layoutProc.running = true } }
     Timer { interval: 200; running: true; repeat: true; onTriggered: { windowProc.running = true; layoutProc.running = true } }
 
@@ -115,44 +137,52 @@ ShellRoot {
                 anchors.fill: parent
                 color: root.colBg
                 RowLayout {
-    anchors.fill: parent
-    spacing: 0
-    Item { width: 8 }
+                    anchors.fill: parent
+                    spacing: 0
+                    Item { width: 8 }
 
-    Repeater {
-        model: 9
-        Rectangle {
-            Layout.preferredWidth: 20; Layout.preferredHeight: parent.height; color: "transparent"
-            property bool isActive: Hyprland.focusedWorkspace?.id === (index + 1)
-            Text { text: index + 1; color: isActive ? root.colCyan : root.colMuted; font.pixelSize: root.fontSize; font.family: root.fontFamily; anchors.centerIn: parent }
-            Rectangle { width: 20; height: 3; color: isActive ? root.colPurple : "transparent"; anchors.bottom: parent.bottom }
-            MouseArea { anchors.fill: parent; onClicked: Hyprland.dispatch("workspace " + (index + 1)) }
-        }
-    }
+                    Repeater {
+                        model: 9
+                        Rectangle {
+                            Layout.preferredWidth: 20; Layout.preferredHeight: parent.height; color: "transparent"
+                            property bool isActive: Hyprland.focusedWorkspace?.id === (index + 1)
+                            Text { text: index + 1; color: isActive ? root.colCyan : root.colMuted; font.pixelSize: root.fontSize; font.family: root.fontFamily; anchors.centerIn: parent }
+                            Rectangle { width: 20; height: 3; color: isActive ? root.colPurple : "transparent"; anchors.bottom: parent.bottom }
+                            MouseArea { anchors.fill: parent; onClicked: Hyprland.dispatch("workspace " + (index + 1)) }
+                        }
+                    }
 
-    // Spacer to push system stats to the right
-    Item { Layout.fillWidth: true }
+                    Item { Layout.fillWidth: true }
 
-    // System stats
-    Text { text: "CPU: " + cpuUsage + "%"; color: root.colYellow; font.pixelSize: root.fontSize; font.family: root.fontFamily; Layout.rightMargin: 8 }
-    Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 16; color: root.colMuted; Layout.margins: 8 }
-    
-    Text { text: "Mem: " + memUsage + "%"; color: root.colCyan; font.pixelSize: root.fontSize; font.family: root.fontFamily; Layout.rightMargin: 8 }
-    Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 16; color: root.colMuted; Layout.margins: 8 }
-    
-    Text { text: "Disk: " + diskUsage + "%"; color: root.colBlue; font.pixelSize: root.fontSize; font.family: root.fontFamily; Layout.rightMargin: 8 }
-    Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 16; color: root.colMuted; Layout.margins: 8 }
-    
-    Text { text: "Vol: " + volumeLevel + "%"; color: root.colPurple; font.pixelSize: root.fontSize; font.family: root.fontFamily; Layout.rightMargin: 8 }
-    Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 16; color: root.colMuted; Layout.margins: 8 }
-    
-    Text {
-        id: clockText
-        text: Qt.formatDateTime(new Date(), "HH:mm"); color: root.colCyan; font.pixelSize: root.fontSize; font.family: root.fontFamily; Layout.rightMargin: 8
-        Timer { interval: 1000; running: true; repeat: true; onTriggered: clockText.text = Qt.formatDateTime(new Date(), "HH:mm") }
-    }
-    Item { width: 8 }
-}
+                    // System stats with Battery added
+                    Text { text: "CPU: " + cpuUsage + "%"; color: root.colYellow; font.pixelSize: root.fontSize; font.family: root.fontFamily; Layout.rightMargin: 8 }
+                    Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 16; color: root.colMuted; Layout.margins: 8 }
+                    
+                    Text { text: "Mem: " + memUsage + "%"; color: root.colCyan; font.pixelSize: root.fontSize; font.family: root.fontFamily; Layout.rightMargin: 8 }
+                    Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 16; color: root.colMuted; Layout.margins: 8 }
+                    
+                    Text { text: "Disk: " + diskUsage + "%"; color: root.colBlue; font.pixelSize: root.fontSize; font.family: root.fontFamily; Layout.rightMargin: 8 }
+                    Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 16; color: root.colMuted; Layout.margins: 8 }
+                    
+                    Text { text: "Vol: " + volumeLevel + "%"; color: root.colPurple; font.pixelSize: root.fontSize; font.family: root.fontFamily; Layout.rightMargin: 8 }
+                    Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 16; color: root.colMuted; Layout.margins: 8 }
+
+                    Text { 
+                        text: "Bat: " + batteryLevel + "%"
+                        color: batteryLevel < 20 ? root.colRed : root.colCyan 
+                        font.pixelSize: root.fontSize
+                        font.family: root.fontFamily
+                        Layout.rightMargin: 8 
+                    }
+                    Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 16; color: root.colMuted; Layout.margins: 8 }
+                    
+                    Text {
+                        id: clockText
+                        text: Qt.formatDateTime(new Date(), "HH:mm"); color: root.colCyan; font.pixelSize: root.fontSize; font.family: root.fontFamily; Layout.rightMargin: 8
+                        Timer { interval: 1000; running: true; repeat: true; onTriggered: clockText.text = Qt.formatDateTime(new Date(), "HH:mm") }
+                    }
+                    Item { width: 8 }
+                }
             }
         }
     }
