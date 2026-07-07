@@ -18,10 +18,5 @@
   programs.zoxide = {
     enable = true;
     enableBashIntegration = true;
-  };
-
-  programs.oh-my-posh = {
-    enable = true;
-    useTheme = "nordtron";
-  };
+  }; 
 }

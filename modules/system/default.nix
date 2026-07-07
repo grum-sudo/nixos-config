@@ -12,5 +12,8 @@
 
     security.rtkit.enable = true;
 
+    hardware.bluetooth.enable = true; 
+    hardware.bluetooth.powerOnBoot = true;
+
     system.stateVersion = "26.05"; 
 }
