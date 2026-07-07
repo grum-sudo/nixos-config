@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+if [ -z "$1" ]; then
+    echo "Usage: switch-theme <nord|gruvbox>"
+    exit 1
+fi
+
+sudo -E THEME="$1" nixos-rebuild switch --flake "/home/grum/nixos-config/#peak-nixos" --impure
