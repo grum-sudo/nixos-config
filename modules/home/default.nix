@@ -1,15 +1,15 @@
 { activeTheme, ... }: {
   imports = [
     ./common/git.nix
-    ./${activeTheme}/tmux.nix
-    ./${activeTheme}/quickshell/default.nix
+    ./nord/tmux.nix
+    ./nord/quickshell/default.nix
     ./common/shell.nix
-    ./${activeTheme}/fastfetch/default.nix
-    ./${activeTheme}/kitty.nix
-    ./${activeTheme}/helix.nix
-    ./${activeTheme}/wofi.nix
-    ./${activeTheme}/hypr/default.nix
-    ./${activeTheme}/starship.nix
+    ./nord/fastfetch/default.nix
+    ./nord/kitty.nix
+    ./nord/helix.nix
+    ./nord/wofi.nix
+    ./nord/hypr/default.nix
+    ./nord/starship.nix
   ];
 }
 
