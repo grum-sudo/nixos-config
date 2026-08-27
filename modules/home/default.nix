@@ -1,5 +1,6 @@
 { activeTheme, ... }: {
   imports = [
+    ./common/ssh.nix
     ./common/git.nix
     ./nord/tmux.nix
     ./nord/quickshell/default.nix

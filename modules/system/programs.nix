@@ -3,17 +3,27 @@
   programs.firefox.enable = true;
   nixpkgs.config.allowUnfree = true;
   programs.hyprland.enable = true;
+  programs.dconf.enable = true; 
 
    environment.systemPackages = with pkgs; [
     wget
     kitty
     git
+    steam
+    polkit_gnome
     pavucontrol
+    virt-manager
     fastfetch
+    element-desktop
     quickshell
     wofi
     wl-clipboard
     gcc
+    lutris
+    wineWowPackages.stable
+    winetricks
+    gnutls
+    vulkan-loader
     gdb
     clang-tools
     tuigreet

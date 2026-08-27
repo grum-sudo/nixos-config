@@ -12,6 +12,19 @@
     time.timeZone = "Europe/Istanbul";
 
     security.rtkit.enable = true;
+    security.polkit.enable = true;
+
+    virtualisation.libvirtd = {
+      enable = true;
+      allowedBridges = [ "br0" ];
+      onBoot = "ignore";
+      onShutdown = "shutdown";
+      extraConfig = ''
+        unix_sock_group = "libvirtd"
+        unix_sock_rw_perms = "0770"
+      '';
+    };
+
 
     i18n.defaultLocale = "en_US.UTF-8";
 

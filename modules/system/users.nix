@@ -2,7 +2,7 @@
 {
    users.users.grum = {
    isNormalUser = true;
-   extraGroups = [ "wheel" "input" "video" "networkmanager" "audio"  ];
+   extraGroups = [ "wheel" "libvirtd" "input" "video" "networkmanager" "audio"  ];
    packages = with pkgs; [
      tree
    ];
