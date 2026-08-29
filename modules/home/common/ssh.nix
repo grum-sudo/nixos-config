@@ -3,8 +3,8 @@
 {
   programs.ssh = {
     enable = true;
-    compression = true;
-    
+    enableDefaultConfig = false;
+
     extraConfig = ''
       AddKeysToAgent yes
       ServerAliveInterval 60
@@ -21,6 +21,12 @@
       "codeberg.org" = {
         user = "git";
         identityFile = "~/.ssh/id_ed25519";
+      };
+    };
+
+    settings = {
+      "*" = {
+        compression = true;
       };
     };
   };

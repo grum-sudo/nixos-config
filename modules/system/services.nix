@@ -24,6 +24,8 @@ systemd.user.services.polkit-gnome-authentication-agent-1 = {
   };
 };
 
+services.ratbagd.enable = true;
+
 services.keyd = {
   enable = true;
   keyboards.default = {
@@ -36,6 +38,11 @@ services.keyd = {
   };
 };
 
+services.udev.packages = with pkgs; [
+    headsetcontrol
+  ];
+
+
 services.pulseaudio.enable = false;
 services.pipewire = {
   enable = true;
@@ -43,6 +50,19 @@ services.pipewire = {
   alsa.support32Bit = true;
   pulse.enable = true;
 };
+
+xdg.portal = {
+    enable = true;
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-hyprland
+      xdg-desktop-portal-gtk
+    ];
+    config = {
+      common = {
+        default = [ "hyprland" "gtk" ];
+      };
+    };
+  };
 
   services.tailscale.enable = true;
 

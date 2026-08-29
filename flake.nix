@@ -15,12 +15,13 @@
         home-manager.nixosModules.home-manager {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
+          home-manager.backupFileExtension = "bak";
           home-manager.extraSpecialArgs = {
             activeTheme = if (builtins.getEnv "THEME" != "") then builtins.getEnv "THEME" else "nord";
           };
           home-manager.users.grum = import ./home.nix;
-        }
-      ];
-    };
+      }
+    ];
+      };
   };
 }

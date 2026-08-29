@@ -2,7 +2,6 @@
 {
   programs.firefox.enable = true;
   nixpkgs.config.allowUnfree = true;
-  programs.hyprland.enable = true;
   programs.dconf.enable = true; 
 
    environment.systemPackages = with pkgs; [
@@ -10,7 +9,11 @@
     kitty
     btop
     git
+    nixd
+    zoxide
     steam
+    headsetcontrol
+    piper
     kdePackages.dolphin
     solaar
     polkit_gnome
@@ -23,7 +26,7 @@
     wl-clipboard
     gcc
     lutris
-    wineWowPackages.stable
+    wineWow64Packages.stable
     winetricks
     gnutls
     vulkan-loader
@@ -31,6 +34,12 @@
     clang-tools
     tuigreet
   ];
+
+
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
+  };
 
 programs.nix-ld.enable = true;
  

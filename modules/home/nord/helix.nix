@@ -19,7 +19,28 @@
           w = ":w"; 
           q = ":q";
         };
-       };
       };
-   };
+    };
+
+    languages = {
+      language = [
+        {
+          name = "nix";
+          language-servers = [ "nixd" ];
+        }
+      ];
+
+      language-server.nixd = {
+        command = "nixd";
+        config.nixd = {
+          eval = { };
+          options = {
+            nixos = {
+              expr = "(builtins.getFlake \"/home/grum/nixos-config\").nixosConfigurations.peak-nixos.options";
+            };
+          };
+        };
+      };
+    };
+  };
 }
