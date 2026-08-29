@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ./nvidia.nix
+    ./graphics.nix
     ./services.nix
     ./networking.nix
     ./boot.nix

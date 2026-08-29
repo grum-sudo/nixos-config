@@ -8,8 +8,11 @@
    environment.systemPackages = with pkgs; [
     wget
     kitty
+    btop
     git
     steam
+    kdePackages.dolphin
+    solaar
     polkit_gnome
     pavucontrol
     virt-manager
