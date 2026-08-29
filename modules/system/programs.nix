@@ -13,6 +13,7 @@
     zoxide
     steam
     headsetcontrol
+    steamcmd
     piper
     kdePackages.dolphin
     solaar
