@@ -3,15 +3,21 @@
   programs.firefox.enable = true;
   nixpkgs.config.allowUnfree = true;
   programs.dconf.enable = true; 
+ programs.gamescope.capSysNice = false;
+  programs.steam = {
+  enable = true;
+  gamescopeSession.enable = true; 
+};
 
    environment.systemPackages = with pkgs; [
     wget
     kitty
     btop
     git
+    protonup-qt
+    bubblewrap
     nixd
     zoxide
-    steam
     headsetcontrol
     steamcmd
     piper
@@ -31,11 +37,12 @@
     winetricks
     gnutls
     vulkan-loader
+    tuigreet
     gdb
     clang-tools
-    tuigreet
-  ];
-
+];
+    
+  
 
   programs.hyprland = {
     enable = true;

@@ -25,6 +25,13 @@
       '';
     };
 
+    security.wrappers.bwrap = {
+      setuid = true;
+      owner = "root";
+      group = "root";
+      source = "${pkgs.bubblewrap}/bin/bwrap";
+};
+    
     i18n.defaultLocale = "en_US.UTF-8";
 
     i18n.extraLocaleSettings = {
@@ -46,3 +53,4 @@
 
     system.stateVersion = "26.05"; 
 }
+
