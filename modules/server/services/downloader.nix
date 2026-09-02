@@ -21,7 +21,7 @@
       rpc-whitelist-enabled = false;
       rpc-host-whitelist-enabled = false;
 
-      download-dir = "/mnt/media/drive2/downloads";
+      download-dir = "/srv/media/downloads";
 
       peer-port = 51413;
       encryption = 1;

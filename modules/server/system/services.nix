@@ -16,12 +16,6 @@
     TEMP   = "/mnt/fast/tmp";
   };
 
-  fileSystems."/tmp" = {
-    device = "/mnt/fast/tmp";
-    fsType = "none";
-    options = [ "bind" ];
-  };
-
   services.journald.extraConfig = ''
     Storage=volatile
     RuntimeMaxUse=32M
