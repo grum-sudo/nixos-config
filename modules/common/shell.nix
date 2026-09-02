@@ -9,7 +9,7 @@
       VISUAL = "hx";
     };
     shellAliases = {
-      nrs = "sudo nixos-rebuild switch --flake /home/grum/nixos-config/#peak-nixos";
+      nrs = "sudo nixos-rebuild switch --flake ~/nixos-config/#$(hostname)";
       nc = "hx ~/nixos-config/";
       cd = "z";
     };
