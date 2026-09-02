@@ -1,36 +1,22 @@
-{ ... }:
+{ config, pkgs, ... }: {
+  virtualisation.oci-containers.containers.radarr = {
+    image = "lscr.io/linuxserver/radarr:latest";
+    autoStart = true;
 
-{
-  services.radarr = {
-    enable = true;
-    openFirewall = true;
-    group = "media";
-
-    settings = {
-      server = {
-        bindAddress = "*";
-        port = 7878;
-        sslPort = 9898;
-        enableSsl = false;
-        launchBrowser = true;
-        apiKey = "c91ddd1566b3449a9a1599a0f43c6e1f";
-        authenticationMethod = "Forms";
-        authenticationRequired = "Enabled";
-        urlBase = "";
-        instanceName = "Radarr";
-      };
-      log = {
-        level = "debug";
-        analyticsEnabled = false;
-      };
-      update = {
-        branch = "master";
-        mechanism = "external";
-      };
+    environment = {
+      PUID = "1000";
+      PGID = "995";
+      TZ = "Etc/UTC";
     };
-  };
 
-  systemd.services.radarr.serviceConfig = {
-    MemoryHigh = "250M";
+    volumes = [
+      "/mnt/fast/config/radarr:/config"
+      "/srv/media/downloads:/srv/media"
+      "/srv/media:/srv/media"
+    ];
+
+    ports = [
+      "7878:7878"
+    ];
   };
 }
