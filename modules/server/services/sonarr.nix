@@ -1,36 +1,26 @@
-{ ... }:
+{ config, pkgs, ... }: {
+  virtualisation.oci-containers.containers.sonarr = {
+    image = "lscr.io/linuxserver/sonarr:latest";
+    autoStart = true;
 
-{
-  services.sonarr = {
-    enable = true;
-    openFirewall = true;
-    group = "media";
-
-    settings = {
-      server = {
-        bindAddress = "*";
-        port = 8989;
-        sslPort = 9898;
-        enableSsl = false;
-        launchBrowser = true;
-        apiKey = "41898d8e17e74146b42124dddf9ed1cd";
-        authenticationMethod = "Forms";
-        authenticationRequired = "Enabled";
-        urlBase = "";
-        instanceName = "Sonarr";
-      };
-      log = {
-        level = "debug";
-        analyticsEnabled = false;
-      };
-      update = {
-        branch = "main";
-        mechanism = "external";
-      };
+    environment = {
+      PUID = "1000";
+      PGID = "995";
+      TZ = "Etc/UTC";
     };
+
+    volumes = [
+      "/mnt/fast/config/sonarr:/config"
+      "/srv/media/downloads:/downloads"
+      "/srv/media:/srv/media"
+    ];
+
+    ports = [
+      "8989:8989"
+    ];
   };
 
-  systemd.services.sonarr.serviceConfig = {
+  systemd.services.podman-sonarr.serviceConfig = {
     MemoryHigh = "300M";
   };
 }

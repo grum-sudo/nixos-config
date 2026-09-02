@@ -11,7 +11,7 @@
 
     volumes = [
       "/containers/transmission/config:/config"
-      "/srv/media/downloads:/downloads"
+      "/srv/media/downloads:/srv/media/downloads"
     ];
 
     ports = [

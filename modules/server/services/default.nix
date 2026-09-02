@@ -3,7 +3,7 @@
 {
   imports = [
     ./jellyfin.nix
-    ./downloader.nix
+    ./transmission.nix
     ./prowlarr.nix
     ./flaresolverr.nix
     ./minecraft-server.nix
