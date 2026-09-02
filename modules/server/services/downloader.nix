@@ -1,36 +1,23 @@
-{ config, pkgs, ... }:
+{ config, pkgs, ... }: {
+  virtualisation.oci-containers.containers.transmission = {
+    image = "lscr.io/linuxserver/transmission:latest";
+    autoStart = true;
 
-{
-  users.groups.transmission = {};
-  users.users.transmission = {
-    isSystemUser = true;
-    group = "transmission";
-    extraGroups = [ "media" ];
-  };
-
-  services.transmission = {
-    enable = true;
-    package = pkgs.transmission_4;
-
-    home = "/var/lib/transmission";
-    downloadDirPermissions = "775";
-
-    settings = {
-      rpc-bind-address = "0.0.0.0";
-      rpc-enabled = true;
-      rpc-whitelist-enabled = false;
-      rpc-host-whitelist-enabled = false;
-
-      download-dir = "/srv/media/downloads";
-
-      peer-port = 51413;
-      encryption = 1;
-      
-      cache-size-mb = 32;
+    environment = {
+      PUID = "1000";
+      PGID = "1000";
+      TZ = "Etc/UTC";
     };
-  };
 
-  systemd.services.transmission.serviceConfig = {
-    MemoryHigh = "100M";
+    volumes = [
+      "/containers/transmission/config:/config"
+      "/srv/media/downloads:/downloads"
+    ];
+
+    ports = [
+      "9091:9091"
+      "51413:51413"
+      "51413:51413/udp"
+    ];
   };
 }
