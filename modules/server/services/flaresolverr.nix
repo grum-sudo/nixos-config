@@ -1,12 +1,15 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }: {
+  virtualisation.oci-containers.containers.flaresolverr = {
+    image = "ghcr.io/flaresolverr/flaresolverr:latest";
+    autoStart = true;
 
-{
-  services.flaresolverr = {
-    enable = true;
-    port = 8191;
-  };
+    environment = {
+      TZ = "Etc/UTC";
+      LOG_LEVEL = "info";
+    };
 
-  systemd.services.flaresolverr.serviceConfig = {
-    MemoryHigh = "150M";
+    ports = [
+      "8191:8191"
+    ];
   };
 }
