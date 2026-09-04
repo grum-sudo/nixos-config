@@ -3,11 +3,10 @@
   programs.firefox.enable = true;
   nixpkgs.config.allowUnfree = true;
   programs.dconf.enable = true; 
- programs.gamescope.capSysNice = false;
   programs.steam = {
-  enable = true;
-  gamescopeSession.enable = true; 
-};
+    enable = true;
+    gamescopeSession.enable = true; 
+  };
 
    environment.systemPackages = with pkgs; [
     wget
@@ -45,7 +44,10 @@
     clang-tools
 ];
     
-  
+  programs.gamescope = {
+    enable = true;
+    capSysNice = true;
+  };
 
   programs.hyprland = {
     enable = true;

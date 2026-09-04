@@ -26,6 +26,8 @@ systemd.user.services.polkit-gnome-authentication-agent-1 = {
 
 services.ratbagd.enable = true;
 
+services.flatpak.enable = true;
+
 services.keyd = {
   enable = true;
   keyboards.default = {

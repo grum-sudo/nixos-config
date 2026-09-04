@@ -12,7 +12,7 @@
       dynamic_lines = false;
       allow_images = true;
       image_size = 36;
-      matching = "fuzzy";
+      matching = "regex";
       insensitive = true;
       hide_scroll = false;
       term = "kitty";
