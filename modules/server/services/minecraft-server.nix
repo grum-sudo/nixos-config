@@ -1,28 +1,20 @@
-{ config, pkgs, ... }:
+{ config, pkgs, ... }: {
+  virtualisation.oci-containers.containers.minecraft = {
+    image = "docker.io/itzg/minecraft-server:latest";
+    autoStart = true;
 
-{
-  users.users.minecraft.shell = pkgs.bash;
-
-  services.minecraft-server = {
-    enable = true;
-    eula = true;
-    package = pkgs.papermc;
-    openFirewall = true;
-    declarative = true;
-    serverProperties = {
-      server-port = 25565;
-      online-mode = false;
-      white-list = false;
-      motd = "paper minecraft server on nixos";
+    environment = {
+      EULA = "TRUE";
+      VERSION = "1.21.11";
+      TYPE = "PAPER";
     };
-  };
 
-  systemd.services.minecraft-server.serviceConfig = {
-    ExecStart = pkgs.lib.mkForce "${pkgs.tmux}/bin/tmux -S /var/lib/minecraft/tmux.sock new-session -s minecraft -d '${pkgs.papermc}/bin/minecraft-server'";
-    ExecStop = pkgs.lib.mkForce "${pkgs.tmux}/bin/tmux -S /var/lib/minecraft/tmux.sock send-keys -t minecraft 'stop' ENTER";
-    Type = "forking";
-    WorkingDirectory = "/var/lib/minecraft";
-    RestrictAddressFamilies = pkgs.lib.mkForce [ "AF_UNIX" "AF_INET" "AF_INET6" ];
-    PrivateTmp = pkgs.lib.mkForce false;
+    volumes = [
+      "/var/lib/minecraft:/data"
+    ];
+
+    ports = [
+      "25565:25565"
+    ];
   };
 }
