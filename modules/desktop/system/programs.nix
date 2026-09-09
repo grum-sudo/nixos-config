@@ -3,18 +3,16 @@
   programs.firefox.enable = true;
   nixpkgs.config.allowUnfree = true;
   programs.dconf.enable = true; 
-  programs.steam = {
-    enable = true;
-    gamescopeSession.enable = true; 
-  };
 
-   environment.systemPackages = with pkgs; [
+  environment.systemPackages = with pkgs; [
     wget
-    mangohud
     kitty
+    unrar
+    motrix
     btop
     vlc
     ffmpeg
+    pkgs.kdePackages.ark
     git
     protonup-qt
     bubblewrap
@@ -43,11 +41,11 @@
     gdb
     clang-tools
 ];
-    
-  programs.gamescope = {
-    enable = true;
-    capSysNice = true;
-  };
+
+programs.steam = {
+  enable = true;
+  extraPackages = [ pkgs.mangohud ];
+};
 
   programs.hyprland = {
     enable = true;

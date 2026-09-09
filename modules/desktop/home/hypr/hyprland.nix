@@ -112,9 +112,16 @@ in
 
       device = [
         {
-          name = "epic-mouse-v1";
-          sensitivity = -0.5;
+          name = "sony-interactive-entertainment-wireless-controller-touchpad";
+          enabled = false;
         }
+      ];
+
+      windowrule = [
+        "float 1, match:title ^(Picture-in-Picture)$"
+        "pin 1, match:title ^(Picture-in-Picture)$"
+        "size 600 340, match:title ^(Picture-in-Picture)$"
+        "move 100%-w-20 100%-h-20, match:title ^(Picture-in-Picture)$"
       ];
 
       bind = [

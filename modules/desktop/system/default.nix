@@ -13,6 +13,8 @@
 
     security.polkit.enable = true;
 
+    environment.variables.TERMINAL = "kitty";
+
     virtualisation.libvirtd = {
       enable = true;
       allowedBridges = [ "br0" ];
