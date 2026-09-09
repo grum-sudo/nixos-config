@@ -35,8 +35,6 @@
     wl-clipboard
     gcc
     lutris
-    wineWow64Packages.stable
-    winetricks
     gnutls
     vulkan-loader
     tuigreet

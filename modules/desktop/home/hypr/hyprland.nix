@@ -94,20 +94,26 @@ in
         disable_splash_rendering = true;
       };
 
+      # Mouse input optimizations for 1:1 camera tracking
       input = {
         kb_layout = "us";
         repeat_rate = 35;
         repeat_delay = 200;
         follow_mouse = 1;
         sensitivity = -0.5;
-        touchpad = {
-          natural_scroll = false;
-        };
+        accel_profile = "flat";
+        force_no_accel = true;
+      };
+
+      # Prevent XWayland coordinate distortion in Java games
+      xwayland = {
+        force_zero_scaling = true;
       };
 
       cursor = {
         inactive_timeout = 30;
         no_hardware_cursors = false;
+        no_warps = false;
       };
 
       device = [
