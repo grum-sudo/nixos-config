@@ -7,6 +7,8 @@
       EULA = "TRUE";
       VERSION = "1.21.11";
       TYPE = "PAPER";
+      ONLINE_MODE = "FALSE";
+      OVERRIDE_SERVER_PROPERTIES = "TRUE";
     };
 
     volumes = [

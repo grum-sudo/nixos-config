@@ -7,8 +7,10 @@
   environment.systemPackages = with pkgs; [
     wget
     kitty
+    obs-studio
     unrar
     motrix
+    temurin-bin
     btop
     vlc
     ffmpeg
