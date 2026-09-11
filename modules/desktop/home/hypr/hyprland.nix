@@ -11,6 +11,10 @@ in
     configType = "hyprlang";
 
     settings = {
+      monitor = [
+        ",2560x1440@144,auto,1"
+      ];
+
       env = [
         "XCURSOR_SIZE,24"
         "HYPRCURSOR_SIZE,24"
@@ -94,7 +98,6 @@ in
         disable_splash_rendering = true;
       };
 
-      # Mouse input optimizations for 1:1 camera tracking
       input = {
         kb_layout = "us";
         repeat_rate = 35;
@@ -105,7 +108,6 @@ in
         force_no_accel = true;
       };
 
-      # Prevent XWayland coordinate distortion in Java games
       xwayland = {
         force_zero_scaling = true;
       };

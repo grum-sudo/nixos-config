@@ -13,6 +13,16 @@
 
     security.polkit.enable = true;
 
+    nix.settings = {
+    substituters = [
+      "https://cache.nixos.org"
+      "https://cachyos.cachix.org"
+    ];
+    trusted-public-keys = [
+      "cachyos.cachix.org-1:8xLbdKq8d9v/Gef5A8X2L7L81d+LzM/R5p2v2f0vY3M="
+    ];
+  };
+   
     environment.variables.TERMINAL = "kitty";
 
     virtualisation.libvirtd = {

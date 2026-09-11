@@ -7,6 +7,7 @@
   environment.systemPackages = with pkgs; [
     wget
     kitty
+    gamemode
     obs-studio
     unrar
     motrix
