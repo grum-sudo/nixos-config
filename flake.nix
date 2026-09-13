@@ -1,5 +1,5 @@
 {
-  description = "NixOS configuration";
+  description = "tuffest flake config ever by grum";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -43,6 +43,29 @@
               home-manager.users.grum = import ./hosts/desktop/home.nix;
             })
           ];
+        };
+
+        nixos-server = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./hosts/server/configuration.nix
+            home-manager.nixosModules.home-manager
+
+            ({ pkgs, ... }: {
+              nixpkgs.hostPlatform = "x86_64-linux";
+
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.backupFileExtension = "bak";
+              home-manager.users.grum = import ./hosts/server/home.nix;
+            })
+          ];
+        };
+      };
+
+      perSystem = { config, pkgs, ... }: {
+        devShells.default = pkgs.mkShell {
+          packages = [ pkgs.git pkgs.sops ];
         };
       };
     };
