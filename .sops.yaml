@@ -1,0 +1,8 @@
+keys:
+  - &server_host age1vfy7g7370frxd4d6pg3jvgx8vpd0r4995h7wpjlskv7dv5rmn90seyecyy
+
+creation_rules:
+  - path_regex: secrets/server\.yaml$
+    key_groups:
+      - age:
+          - *server_host

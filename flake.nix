@@ -9,9 +9,11 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     cachyos-nix.url = "github:xddxdd/nix-cachyos-kernel";
     cachyos-nix.inputs.nixpkgs.follows = "nixpkgs";
+    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ flake-parts, nixpkgs, nixpkgs-hyprland, home-manager, cachyos-nix, ... }:
+  outputs = inputs@{ flake-parts, nixpkgs, nixpkgs-hyprland, home-manager, cachyos-nix, sops-nix, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [ "x86_64-linux" ];
 
@@ -48,6 +50,7 @@
         nixos-server = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
           modules = [
+            sops-nix.nixosModules.sops
             ./hosts/server/configuration.nix
             home-manager.nixosModules.home-manager
 

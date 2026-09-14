@@ -10,6 +10,7 @@
 
   nix = {
     settings = {
+      trusted-users = [ "root" "@wheel" ];
       auto-optimise-store = true;
     };
     gc = {

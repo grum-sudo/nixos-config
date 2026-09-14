@@ -8,6 +8,15 @@
     ./users.nix
     ./services.nix
   ];
+
+  sops = {
+    defaultSopsFile = ../../../secrets/server.yaml;
+    defaultSopsFormat = "yaml";
+    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+
+    secrets."gluetun/env" = {
+    };
+  };
   
   time.timeZone = "Europe/Istanbul";
   system.stateVersion = "26.05";
