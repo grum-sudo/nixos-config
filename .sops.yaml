@@ -1,5 +1,5 @@
 keys:
-  - &server_host age1vfy7g7370frxd4d6pg3jvgx8vpd0r4995h7wpjlskv7dv5rmn90seyecyy
+  - &server_host age1dqh4qvn3ls3r5yzqclze44pje65xkdwn403xvkduahmsquuy7u7stu5kwh
 
 creation_rules:
   - path_regex: secrets/server\.yaml$

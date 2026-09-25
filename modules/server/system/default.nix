@@ -10,14 +10,18 @@
   ];
 
   sops = {
-    defaultSopsFile = ../../../secrets/server.yaml;
-    defaultSopsFormat = "yaml";
-    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  defaultSopsFile = ./secrets/server.yaml;
 
-    secrets."gluetun/env" = {
-    };
+  age = {
+    keyFile = "/home/grum/.config/sops/age/keys.txt";
+    sshKeyPaths = [ ];
   };
-  
+  secrets."gluetun/env" = {
+    sopsFile = ./secrets/server.yaml;
+    key = "gluetun/env";
+  };
+};
+ 
   time.timeZone = "Europe/Istanbul";
   system.stateVersion = "26.05";
 
