@@ -10,7 +10,7 @@
     };
 
     volumes = [
-      "/mnt/fast/config/prowlarr:/config"
+      "/var/lib/prowlarr:/config"
     ];
 
     ports = [

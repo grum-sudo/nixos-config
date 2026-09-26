@@ -10,9 +10,10 @@
     };
 
   volumes = [
-    "/mnt/fast/config/jellyfin/config:/config"
-    "/mnt/fast/config/jellyfin/data:/data"
-    "/srv/media:/data/media"
+    "/var/lib/jellyfin/config:/config"
+    "/var/lib/shoko:/home/shoko/.shoko"
+    "/var/lib/jellyfin/data:/data"
+    "/mnt/media/:/mnt/media/"
   ];
     
     ports = [

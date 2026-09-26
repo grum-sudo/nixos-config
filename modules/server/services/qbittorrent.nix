@@ -16,9 +16,9 @@
 
         ports = [
           "8000:8000/tcp"
-          "9091:9091/tcp"
-          "51413:51413/tcp"
-          "51413:51413/udp"
+          "8080:8080/tcp"   
+          "6881:6881/tcp"   
+          "6881:6881/udp"
         ];
 
         environment = {
@@ -42,8 +42,8 @@
         ];
       };
 
-      transmission = {
-        image = "lscr.io/linuxserver/transmission:latest";
+      qbittorrent = {
+        image = "lscr.io/linuxserver/qbittorrent:latest";
         autoStart = true;
         dependsOn = [ "gluetun" ];
 
@@ -53,13 +53,14 @@
 
         environment = {
           PUID = "1000";
-          PGID = "1000";
-          TZ = "UTC";
+          PGID = "995";
+          TZ = "Europe/Istanbul";
+          WEBUI_PORT = "8080";
         };
 
         volumes = [
-          "/var/lib/transmission/config:/config"
-          "/var/lib/transmission/downloads:/downloads"
+          "/var/lib/qbittorrent/config:/config"
+          "/mnt/media/:/mnt/media"
         ];
       };
     };
@@ -67,15 +68,15 @@
 
   systemd.tmpfiles.rules = [
     "d /var/lib/gluetun 0755 root root -"
-    "d /var/lib/transmission/config 0755 1000 1000 -"
-    "d /var/lib/transmission/downloads 0755 1000 1000 -"
+    "d /var/lib/qbittorrent/config 0755 1000 1000 -"
+    "d /var/lib/qbittorrent/downloads 0755 1000 1000 -"
   ];
 
-  systemd.services.gluetun-transmission-port-sync = {
-    description = "Sync Gluetun forwarded port to Transmission";
-    after = [ "podman-gluetun.service" "podman-transmission.service" ];
-    requires = [ "podman-gluetun.service" "podman-transmission.service" ];
-    path = with pkgs; [ curl jq transmission_4 coreutils ];
+  systemd.services.gluetun-qbittorrent-port-sync = {
+    description = "Sync Gluetun forwarded port to qBittorrent";
+    after = [ "podman-gluetun.service" "podman-qbittorrent.service" ];
+    requires = [ "podman-gluetun.service" "podman-qbittorrent.service" ];
+    path = with pkgs; [ curl jq coreutils ];
 
     script = ''
       PORT=""
@@ -102,13 +103,13 @@
         exit 1
       fi
 
-      echo "[Sync Port] Setting Transmission port to $PORT"
-      transmission-remote 127.0.0.1:9091 -p "$PORT"
+      echo "[Sync Port] Setting qBittorrent port to $PORT"
+      curl -s -X POST "http://127.0.0.1:8080/api/v2/app/setPreferences" -d "json={\"listen_port\": $PORT}"
     '';
   };
 
-  systemd.timers.gluetun-transmission-port-sync = {
-    description = "Periodically sync Gluetun port to Transmission";
+  systemd.timers.gluetun-qbittorrent-port-sync = {
+    description = "Periodically sync Gluetun port to qBittorrent";
     wantedBy = [ "timers.target" ];
     timerConfig = {
       OnBootSec = "1m";

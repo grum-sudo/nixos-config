@@ -10,9 +10,8 @@
     };
 
     volumes = [
-      "/mnt/fast/config/sonarr:/config"
-      "/srv/media/downloads:/downloads"
-      "/srv/media:/srv/media"
+      "/var/lib/sonarr:/config"
+      "/mnt/media:/mnt/media"
     ];
 
     ports = [

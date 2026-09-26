@@ -10,14 +10,14 @@
   ];
 
   sops = {
-  defaultSopsFile = ./secrets/server.yaml;
+  defaultSopsFile = ../../../secrets/server.yaml;
 
   age = {
     keyFile = "/home/grum/.config/sops/age/keys.txt";
     sshKeyPaths = [ ];
   };
   secrets."gluetun/env" = {
-    sopsFile = ./secrets/server.yaml;
+    sopsFile = ../../../secrets/server.yaml;
     key = "gluetun/env";
   };
 };

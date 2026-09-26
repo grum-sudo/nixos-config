@@ -10,9 +10,8 @@
     };
 
     volumes = [
-      "/mnt/fast/config/radarr:/config"
-      "/srv/media/downloads:/srv/media/downloads"
-      "/srv/media:/srv/media"
+      "/var/lib/radarr:/config"
+      "/mnt/media/:/mnt/media"
     ];
 
     ports = [

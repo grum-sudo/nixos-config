@@ -3,7 +3,8 @@
 {
   imports = [
     ./jellyfin.nix
-    ./transmission.nix
+    ./qbittorrent.nix
+    ./shoko.nix
     ./prowlarr.nix
     ./flaresolverr.nix
     ./sonarr.nix
