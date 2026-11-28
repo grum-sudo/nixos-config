@@ -13,7 +13,7 @@
   networking.firewall = {
     enable = true;
     trustedInterfaces = [ "tailscale0" ];
-    allowedTCPPorts = [ 8096 61208 8989 61209 7878 9696 9091 5055 8191 80 51413 2049 111 8080 3000 ];
+    allowedTCPPorts = [ 8096 8082 61208 8989 61209 2222 7878 9696 9091 5055 8191 80 51413 2049 111 8080 3000 ];
     allowedUDPPorts = [ 51413 2049 111 ];
   };
   

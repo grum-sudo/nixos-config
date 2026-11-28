@@ -23,19 +23,15 @@
           modules = [
             ./hosts/desktop/configuration.nix
             home-manager.nixosModules.home-manager
-
             ({ pkgs, ... }: {
               nixpkgs.hostPlatform = "x86_64-linux";
-
               nixpkgs.overlays = [
                 cachyos-nix.overlays.default
                 (final: prev: {
                   hyprland = nixpkgs-hyprland.legacyPackages.${pkgs.stdenv.hostPlatform.system}.hyprland;
                 })
               ];
-
               boot.kernelPackages = pkgs.linuxPackagesFor cachyos-nix.packages.${pkgs.stdenv.hostPlatform.system}.linux-cachyos-bore-lto-x86_64-v3;
-
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.backupFileExtension = "bak";
@@ -53,10 +49,8 @@
             sops-nix.nixosModules.sops
             ./hosts/server/configuration.nix
             home-manager.nixosModules.home-manager
-
             ({ pkgs, ... }: {
               nixpkgs.hostPlatform = "x86_64-linux";
-
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.backupFileExtension = "bak";
